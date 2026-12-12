@@ -428,7 +428,7 @@ std::wstring RegistryHelper::FormatWin32Error(unsigned long errorCode) {
 RegistryValueInfo RegistryHelper::GetValueSafe(const std::wstring& subKey, const std::wstring& valueName) {
     RegistryValueInfo info;
     HKEY hKey = nullptr;
-    LONG status = RegOpenKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, KEY_READ, &hKey);
+    LONG status = RegOpenKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, KEY_READ | KEY_WOW64_64KEY, &hKey);
     if (status != ERROR_SUCCESS) {
         return info;
     }
@@ -470,7 +470,7 @@ bool RegistryHelper::SetDwordSafe(const std::wstring& subKey,
                                   std::wstring& outError) {
     HKEY hKey = nullptr;
     LONG status = RegCreateKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, nullptr,
-                                  REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr, &hKey, nullptr);
+                                  REG_OPTION_NON_VOLATILE, KEY_SET_VALUE | KEY_WOW64_64KEY, nullptr, &hKey, nullptr);
     if (status != ERROR_SUCCESS) {
         outError = L"Falha ao criar/abrir chave: " + FormatWin32Error(status);
         return false;
@@ -492,7 +492,7 @@ bool RegistryHelper::DeleteValueSafe(const std::wstring& subKey,
                                      const std::wstring& valueName,
                                      std::wstring& outError) {
     HKEY hKey = nullptr;
-    LONG status = RegOpenKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, KEY_SET_VALUE, &hKey);
+    LONG status = RegOpenKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, KEY_SET_VALUE | KEY_WOW64_64KEY, &hKey);
     if (status == ERROR_FILE_NOT_FOUND) {
         return true;
     }
@@ -667,7 +667,7 @@ std::vector<ActionResult> RegistryHelper::RestoreBackup(const std::filesystem::p
             if (entry.type == L"String" || entry.type == L"ExpandString") {
                 HKEY hKey = nullptr;
                 LONG st = RegCreateKeyExW(HKEY_LOCAL_MACHINE, subKey.c_str(), 0, nullptr,
-                                          REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr, &hKey, nullptr);
+                                          REG_OPTION_NON_VOLATILE, KEY_SET_VALUE | KEY_WOW64_64KEY, nullptr, &hKey, nullptr);
                 if (st == ERROR_SUCCESS) {
                     DWORD regType = (entry.type == L"ExpandString") ? REG_EXPAND_SZ : REG_SZ;
                     DWORD byteSize = static_cast<DWORD>((entry.stringValue.size() + 1) * sizeof(wchar_t));
