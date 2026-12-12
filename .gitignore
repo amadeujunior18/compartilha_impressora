@@ -1,0 +1,3 @@
+backups/
+*.log
+cpp/build/
