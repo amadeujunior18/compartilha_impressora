@@ -6,6 +6,10 @@ O repositório mantém **duas implementações independentes** em pastas separad
 - **`cpp/`** — Versão nativa em **C++20 (Win32 GUI)** com executável standalone, manifest UAC embutido e zero dependências externas.
 - **`powershell/`** — Versão em **PowerShell 5.1** com menu no terminal e lançador `.bat`.
 
+<p align="center">
+  <img src="docs/app-screenshot.png" alt="Interface do Printer Fixer (C++ Win32 GUI)" width="780" />
+</p>
+
 ## Erros corrigidos
 
 | Código de Erro | Causa comum | O que a ferramenta corrige |
@@ -56,6 +60,8 @@ O executável será gerado em `cpp/build/CorretorImpressora.exe`.
 │       ├── PrinterFix.hpp/.cpp   # Regras de Registro, Serviços, Firewall, Diagnóstico e Rede
 │       ├── RegistryHelper.hpp/.cpp # Manipulação segura do Registro e backup/restore JSON
 │       └── Types.hpp             # Estruturas de dados
+├── docs/
+│   └── app-screenshot.png        # Captura de tela da interface C++
 ├── powershell/
 │   ├── Corrigir-Impressora.bat   # Lançador com elevação UAC automática
 │   └── src/
